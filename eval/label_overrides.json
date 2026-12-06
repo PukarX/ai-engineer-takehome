@@ -1,0 +1,10 @@
+{
+  "c009": {
+    "expected_lead_fields": {"phone": null},
+    "reason": "The value is explicitly an order ID, not a customer phone number, and begins with 77 rather than the 97/98 mobile prefixes specified in business_profile.json. Do not extract it as a lead."
+  },
+  "c030": {
+    "kb_answerable": false,
+    "reason": "The question asks for a member-specific remaining balance. No member account data exists in the KB; kb_doc_ids is empty and the supplied 42-day reference answer is unsupported."
+  }
+}
