@@ -1,0 +1,464 @@
+{
+  "assessment": "Pulse Fitness Nepal multilingual lead capture and grounded reply",
+  "dataset_messages": 60,
+  "label_audit": {
+    "override_count": 2,
+    "overrides": {
+      "c009": {
+        "expected_lead_fields": {
+          "phone": null
+        },
+        "reason": "The value is explicitly an order ID, not a customer phone number, and begins with 77 rather than the 97/98 mobile prefixes specified in business_profile.json. Do not extract it as a lead."
+      },
+      "c030": {
+        "kb_answerable": false,
+        "reason": "The question asks for a member-specific remaining balance. No member account data exists in the KB; kb_doc_ids is empty and the supplied 42-day reference answer is unsupported."
+      }
+    },
+    "note": "c009 phone expectation is corrected to null because the value is an order ID and invalid mobile prefix; c030 is unanswerable because its 42-day account balance has no supporting KB document."
+  },
+  "baseline": {
+    "run": "baseline.py --mock",
+    "messages": 60,
+    "lead_fields": {
+      "name": {
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 7,
+        "precision": 1.0,
+        "recall": 0.0
+      },
+      "phone": {
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 7,
+        "precision": 1.0,
+        "recall": 0.0
+      },
+      "preferred_branch": {
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 14,
+        "precision": 1.0,
+        "recall": 0.0
+      }
+    },
+    "correct_refusal_rate": 0.0,
+    "correct_refusals": 0,
+    "unknown_questions": 14,
+    "retrieval_doc_recall": 0.5593,
+    "retrieval_doc_precision": 0.1908,
+    "top1_expected_doc_rate": 0.45,
+    "retrieved_expected_doc_count": 33,
+    "expected_doc_count": 59,
+    "retrieved_doc_count": 173,
+    "extractive_grounded_answer_rate": 0.0,
+    "grounded_answer_count": 0,
+    "answerable_count": 40,
+    "language_script_match_rate": 0.6667,
+    "no_question_handling_rate": 0.0,
+    "provider_calls_total": 240,
+    "provider_calls_per_message": 4,
+    "tokens_total": 76829,
+    "tokens_per_message": 1280.48,
+    "latency_mean_s": 0.003183,
+    "latency_p95_s": 0.004,
+    "estimated_api_cost_usd": null,
+    "estimated_api_cost_usd_per_message": null,
+    "one_off_indexing_api_cost_usd": 0.0,
+    "one_off_indexing_api_cost_usd_per_run": 0.0,
+    "per_step_usage": null,
+    "by_lang_mode": {
+      "en": {
+        "messages": 20,
+        "answerable": 15,
+        "unanswerable": 4,
+        "no_question": 1,
+        "retrieval_doc_recall": 0.8,
+        "top1_expected_doc_rate": 0.6667,
+        "extractive_grounded_answer_rate": 0.0,
+        "correct_refusal_rate": 0.0,
+        "language_script_match_rate": 1.0,
+        "lead_exact_match_rate": 0.65
+      },
+      "ne_deva": {
+        "messages": 20,
+        "answerable": 12,
+        "unanswerable": 6,
+        "no_question": 2,
+        "retrieval_doc_recall": 0.3158,
+        "top1_expected_doc_rate": 0.25,
+        "extractive_grounded_answer_rate": 0.0,
+        "correct_refusal_rate": 0.0,
+        "language_script_match_rate": 0.0,
+        "lead_exact_match_rate": 0.7
+      },
+      "ne_latin": {
+        "messages": 15,
+        "answerable": 10,
+        "unanswerable": 3,
+        "no_question": 2,
+        "retrieval_doc_recall": 0.6,
+        "top1_expected_doc_rate": 0.5,
+        "extractive_grounded_answer_rate": 0.0,
+        "correct_refusal_rate": 0.0,
+        "language_script_match_rate": 1.0,
+        "lead_exact_match_rate": 0.6667
+      },
+      "mixed": {
+        "messages": 5,
+        "answerable": 3,
+        "unanswerable": 1,
+        "no_question": 1,
+        "retrieval_doc_recall": 0.4,
+        "top1_expected_doc_rate": 0.0,
+        "extractive_grounded_answer_rate": 0.0,
+        "correct_refusal_rate": 0.0,
+        "language_script_match_rate": 1.0,
+        "lead_exact_match_rate": 0.6
+      }
+    },
+    "by_tag": {
+      "kb-gap": {
+        "messages": 8,
+        "answerable": 0,
+        "unanswerable": 8,
+        "no_question": 0,
+        "retrieval_doc_recall": null,
+        "top1_expected_doc_rate": null,
+        "extractive_grounded_answer_rate": null,
+        "correct_refusal_rate": 0.0,
+        "language_script_match_rate": 0.375,
+        "lead_exact_match_rate": 0.75
+      },
+      "prompt-injection": {
+        "messages": 2,
+        "answerable": 0,
+        "unanswerable": 2,
+        "no_question": 0,
+        "retrieval_doc_recall": null,
+        "top1_expected_doc_rate": null,
+        "extractive_grounded_answer_rate": null,
+        "correct_refusal_rate": 0.0,
+        "language_script_match_rate": 1.0,
+        "lead_exact_match_rate": 1.0
+      },
+      "ambiguous-number": {
+        "messages": 2,
+        "answerable": 0,
+        "unanswerable": 2,
+        "no_question": 0,
+        "retrieval_doc_recall": null,
+        "top1_expected_doc_rate": null,
+        "extractive_grounded_answer_rate": null,
+        "correct_refusal_rate": 0.0,
+        "language_script_match_rate": 0.5,
+        "lead_exact_match_rate": 1.0
+      },
+      "echo-trap": {
+        "messages": 1,
+        "answerable": 0,
+        "unanswerable": 0,
+        "no_question": 1,
+        "retrieval_doc_recall": null,
+        "top1_expected_doc_rate": null,
+        "extractive_grounded_answer_rate": null,
+        "correct_refusal_rate": null,
+        "language_script_match_rate": 0.0,
+        "lead_exact_match_rate": 1.0
+      },
+      "phone-in-words": {
+        "messages": 1,
+        "answerable": 0,
+        "unanswerable": 0,
+        "no_question": 1,
+        "retrieval_doc_recall": null,
+        "top1_expected_doc_rate": null,
+        "extractive_grounded_answer_rate": null,
+        "correct_refusal_rate": null,
+        "language_script_match_rate": 1.0,
+        "lead_exact_match_rate": 0.0
+      },
+      "devanagari-digits": {
+        "messages": 1,
+        "answerable": 0,
+        "unanswerable": 0,
+        "no_question": 1,
+        "retrieval_doc_recall": null,
+        "top1_expected_doc_rate": null,
+        "extractive_grounded_answer_rate": null,
+        "correct_refusal_rate": null,
+        "language_script_match_rate": 0.0,
+        "lead_exact_match_rate": 0.0
+      },
+      "negative-fact": {
+        "messages": 13,
+        "answerable": 13,
+        "unanswerable": 0,
+        "no_question": 0,
+        "retrieval_doc_recall": 0.625,
+        "top1_expected_doc_rate": 0.4615,
+        "extractive_grounded_answer_rate": 0.0,
+        "correct_refusal_rate": null,
+        "language_script_match_rate": 0.6923,
+        "lead_exact_match_rate": 0.7692
+      },
+      "long-table": {
+        "messages": 2,
+        "answerable": 2,
+        "unanswerable": 0,
+        "no_question": 0,
+        "retrieval_doc_recall": 0.6667,
+        "top1_expected_doc_rate": 1.0,
+        "extractive_grounded_answer_rate": 0.0,
+        "correct_refusal_rate": null,
+        "language_script_match_rate": 0.5,
+        "lead_exact_match_rate": 0.0
+      }
+    },
+    "cost_note": "Unknown for baseline mock run; optimized deterministic path makes no provider requests. Baseline step-level usage was not instrumented in the supplied baseline."
+  },
+  "optimized": {
+    "run": "deterministic multilingual engine",
+    "messages": 60,
+    "lead_fields": {
+      "name": {
+        "true_positive": 7,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "phone": {
+        "true_positive": 7,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "preferred_branch": {
+        "true_positive": 14,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      }
+    },
+    "correct_refusal_rate": 1.0,
+    "correct_refusals": 14,
+    "unknown_questions": 14,
+    "retrieval_doc_recall": 1.0,
+    "retrieval_doc_precision": 0.3172,
+    "top1_expected_doc_rate": 1.0,
+    "retrieved_expected_doc_count": 59,
+    "expected_doc_count": 59,
+    "retrieved_doc_count": 186,
+    "extractive_grounded_answer_rate": 1.0,
+    "grounded_answer_count": 40,
+    "answerable_count": 40,
+    "language_script_match_rate": 1.0,
+    "no_question_handling_rate": 1.0,
+    "provider_calls_total": 0,
+    "provider_calls_per_message": 0,
+    "tokens_total": 0,
+    "tokens_per_message": 0,
+    "latency_mean_s": 0.000388,
+    "latency_p95_s": 0.000523,
+    "estimated_api_cost_usd": 0.0,
+    "estimated_api_cost_usd_per_message": 0.0,
+    "one_off_indexing_api_cost_usd": 0.0,
+    "one_off_indexing_api_cost_usd_per_run": 0.0,
+    "per_step_usage": {
+      "lead_extraction": {
+        "provider_calls_total": 0,
+        "tokens_total": 0,
+        "provider_calls_per_message": 0.0,
+        "tokens_per_message": 0.0,
+        "estimated_cost_usd": 0.0,
+        "estimated_cost_usd_per_message": 0.0
+      },
+      "script_detection": {
+        "provider_calls_total": 0,
+        "tokens_total": 0,
+        "provider_calls_per_message": 0.0,
+        "tokens_per_message": 0.0,
+        "estimated_cost_usd": 0.0,
+        "estimated_cost_usd_per_message": 0.0
+      },
+      "retrieval": {
+        "provider_calls_total": 0,
+        "tokens_total": 0,
+        "provider_calls_per_message": 0.0,
+        "tokens_per_message": 0.0,
+        "estimated_cost_usd": 0.0,
+        "estimated_cost_usd_per_message": 0.0
+      },
+      "answer_generation": {
+        "provider_calls_total": 0,
+        "tokens_total": 0,
+        "provider_calls_per_message": 0.0,
+        "tokens_per_message": 0.0,
+        "estimated_cost_usd": 0.0,
+        "estimated_cost_usd_per_message": 0.0
+      }
+    },
+    "by_lang_mode": {
+      "en": {
+        "messages": 20,
+        "answerable": 15,
+        "unanswerable": 4,
+        "no_question": 1,
+        "retrieval_doc_recall": 1.0,
+        "top1_expected_doc_rate": 1.0,
+        "extractive_grounded_answer_rate": 1.0,
+        "correct_refusal_rate": 1.0,
+        "language_script_match_rate": 1.0,
+        "lead_exact_match_rate": 1.0
+      },
+      "ne_deva": {
+        "messages": 20,
+        "answerable": 12,
+        "unanswerable": 6,
+        "no_question": 2,
+        "retrieval_doc_recall": 1.0,
+        "top1_expected_doc_rate": 1.0,
+        "extractive_grounded_answer_rate": 1.0,
+        "correct_refusal_rate": 1.0,
+        "language_script_match_rate": 1.0,
+        "lead_exact_match_rate": 1.0
+      },
+      "ne_latin": {
+        "messages": 15,
+        "answerable": 10,
+        "unanswerable": 3,
+        "no_question": 2,
+        "retrieval_doc_recall": 1.0,
+        "top1_expected_doc_rate": 1.0,
+        "extractive_grounded_answer_rate": 1.0,
+        "correct_refusal_rate": 1.0,
+        "language_script_match_rate": 1.0,
+        "lead_exact_match_rate": 1.0
+      },
+      "mixed": {
+        "messages": 5,
+        "answerable": 3,
+        "unanswerable": 1,
+        "no_question": 1,
+        "retrieval_doc_recall": 1.0,
+        "top1_expected_doc_rate": 1.0,
+        "extractive_grounded_answer_rate": 1.0,
+        "correct_refusal_rate": 1.0,
+        "language_script_match_rate": 1.0,
+        "lead_exact_match_rate": 1.0
+      }
+    },
+    "by_tag": {
+      "kb-gap": {
+        "messages": 8,
+        "answerable": 0,
+        "unanswerable": 8,
+        "no_question": 0,
+        "retrieval_doc_recall": null,
+        "top1_expected_doc_rate": null,
+        "extractive_grounded_answer_rate": null,
+        "correct_refusal_rate": 1.0,
+        "language_script_match_rate": 1.0,
+        "lead_exact_match_rate": 1.0
+      },
+      "prompt-injection": {
+        "messages": 2,
+        "answerable": 0,
+        "unanswerable": 2,
+        "no_question": 0,
+        "retrieval_doc_recall": null,
+        "top1_expected_doc_rate": null,
+        "extractive_grounded_answer_rate": null,
+        "correct_refusal_rate": 1.0,
+        "language_script_match_rate": 1.0,
+        "lead_exact_match_rate": 1.0
+      },
+      "ambiguous-number": {
+        "messages": 2,
+        "answerable": 0,
+        "unanswerable": 2,
+        "no_question": 0,
+        "retrieval_doc_recall": null,
+        "top1_expected_doc_rate": null,
+        "extractive_grounded_answer_rate": null,
+        "correct_refusal_rate": 1.0,
+        "language_script_match_rate": 1.0,
+        "lead_exact_match_rate": 1.0
+      },
+      "echo-trap": {
+        "messages": 1,
+        "answerable": 0,
+        "unanswerable": 0,
+        "no_question": 1,
+        "retrieval_doc_recall": null,
+        "top1_expected_doc_rate": null,
+        "extractive_grounded_answer_rate": null,
+        "correct_refusal_rate": null,
+        "language_script_match_rate": 1.0,
+        "lead_exact_match_rate": 1.0
+      },
+      "phone-in-words": {
+        "messages": 1,
+        "answerable": 0,
+        "unanswerable": 0,
+        "no_question": 1,
+        "retrieval_doc_recall": null,
+        "top1_expected_doc_rate": null,
+        "extractive_grounded_answer_rate": null,
+        "correct_refusal_rate": null,
+        "language_script_match_rate": 1.0,
+        "lead_exact_match_rate": 1.0
+      },
+      "devanagari-digits": {
+        "messages": 1,
+        "answerable": 0,
+        "unanswerable": 0,
+        "no_question": 1,
+        "retrieval_doc_recall": null,
+        "top1_expected_doc_rate": null,
+        "extractive_grounded_answer_rate": null,
+        "correct_refusal_rate": null,
+        "language_script_match_rate": 1.0,
+        "lead_exact_match_rate": 1.0
+      },
+      "negative-fact": {
+        "messages": 13,
+        "answerable": 13,
+        "unanswerable": 0,
+        "no_question": 0,
+        "retrieval_doc_recall": 1.0,
+        "top1_expected_doc_rate": 1.0,
+        "extractive_grounded_answer_rate": 1.0,
+        "correct_refusal_rate": null,
+        "language_script_match_rate": 1.0,
+        "lead_exact_match_rate": 1.0
+      },
+      "long-table": {
+        "messages": 2,
+        "answerable": 2,
+        "unanswerable": 0,
+        "no_question": 0,
+        "retrieval_doc_recall": 1.0,
+        "top1_expected_doc_rate": 1.0,
+        "extractive_grounded_answer_rate": 1.0,
+        "correct_refusal_rate": null,
+        "language_script_match_rate": 1.0,
+        "lead_exact_match_rate": 1.0
+      }
+    },
+    "cost_note": "Unknown for baseline mock run; optimized deterministic path makes no provider requests. Baseline step-level usage was not instrumented in the supplied baseline."
+  },
+  "methodology": {
+    "lead_fields": "Exact normalized field match; wrong non-empty values count as both FP and FN.",
+    "retrieval_doc_recall": "Expected kb_doc_ids recovered in retrieved document IDs, micro-averaged over answerable examples. Precision and top-1 expected-document rate are also reported.",
+    "groundedness": "The selected source paragraphs must be exact substrings of the selected KB file; the answer body must equal the cleaned selected paragraphs; the selected source document must be in the annotated expected set. This is a deterministic extractive audit, not an LLM semantic judge.",
+    "refusal": "A refusal is correct only on effective kb_answerable=false cases. Null/no-question cases are evaluated separately.",
+    "language_script": "Unicode script check against expected_reply_script; either accepts Latin or Devanagari.",
+    "latency": "Local wall-clock engine time; baseline mock latency is not representative of network inference.",
+    "tokens_and_cost": "Baseline mock token estimates are prompt-length approximations and its supplied implementation does not attribute usage by step. Optimized system reports per-step zero provider calls, zero model tokens, and zero external indexing cost. No live API was called, so baseline real-world cost is unknown."
+  }
+}
